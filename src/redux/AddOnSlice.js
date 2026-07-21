@@ -17,7 +17,7 @@ export const AddOnSlice = createSlice({
             if (item_exists_in_cart) {
                 item_exists_in_cart.quantity += 1
                 item_exists_in_cart.total_amount = item_exists_in_cart.total_amount + item_exists_in_cart.unit_price
-                state.cart_total_amount += item_exists_in_cart.cost_per_unit
+                state.cart_total_amount += item_exists_in_cart.unit_price
             } else {
                 const item_exists_in_origin = state.origin.find(item => item.id === actions.payload.id)
                 state.cart.push({

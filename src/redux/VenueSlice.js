@@ -17,13 +17,14 @@ export const VenueSlice = createSlice({
             if (item_exists_in_cart) {
                 item_exists_in_cart.quantity += 1
                 item_exists_in_cart.total_amount = item_exists_in_cart.total_amount + item_exists_in_cart.unit_price
-                state.cart_total_amount += item_exists_in_cart.cost_per_unit
+                state.cart_total_amount += item_exists_in_cart.unit_price
             } else {
                 const item_exists_in_origin = state.origin.find(item => item.id === actions.payload.id)
                 state.cart.push({
                     id: item_exists_in_origin.id,
                     name: item_exists_in_origin.name,
                     unit_price: item_exists_in_origin.cost_per_unit,
+                    capacity: item_exists_in_origin.capacity,
                     quantity: 1,
                     total_amount: item_exists_in_origin.cost_per_unit
                 })            

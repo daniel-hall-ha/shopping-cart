@@ -11,20 +11,26 @@ export const MealSlice = createSlice({
     reducers: {
         on_load: (state, actions) => {
             if (!state.origin.length)
-                state.origin = actions.payload
+                state.origin = actions.payload.map(item => ({...item, total_amount: 0}))
         },
         on_people_num_change: (state, actions) => {
             state.number_of_people = actions.payload
-            state.cart_total_amount = state.number_of_people * state.cart.reduce((prev,next) => prev + next.cost_per_person, 0)
+            for (const item of state.cart) {
+                item.total_amount = item.cost_per_person * state.number_of_people
+            }
+            state.cart_total_amount = state.number_of_people * state.cart.reduce((prev, next) => prev + next.cost_per_person, 0)
         },
         on_select: (state, actions) => {
             const item_exists_in_cart = state.cart.find(item => item.id === actions.payload.id)
             if (!item_exists_in_cart) {
-                state.cart.push(actions.payload)
+                state.cart.push({...actions.payload, total_amount: 0})
             } else {
                 state.cart = state.cart.filter(item => item.id !== actions.payload.id)
             }
-            state.cart_total_amount = state.number_of_people * state.cart.reduce((prev,next) => prev + next.cost_per_person, 0)
+            for (const item of state.cart) {
+                item.total_amount = item.cost_per_person * state.number_of_people
+            }
+            state.cart_total_amount = state.number_of_people * state.cart.reduce((prev, next) => prev + next.cost_per_person, 0)
         }
     }
 })
